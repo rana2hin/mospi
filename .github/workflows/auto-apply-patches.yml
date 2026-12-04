@@ -72,7 +72,7 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "[auto-patch] Applied ${APPLIED_FILES} [skip ci]"
+          git commit -m "[auto-patch] Applied ${APPLIED_FILES}"
           git push origin HEAD:${{ github.ref_name }}
         env:
           APPLIED_FILES: ${{ steps.patcher.outputs.applied_files }}
