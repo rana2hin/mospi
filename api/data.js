@@ -526,10 +526,13 @@ async function wpiBlock() {
     if (row && row.inf !== null) groups[label] = r2(row.inf);
   }
   if (Object.keys(groups).length < 3) return null;
+  const today = new Date().toISOString().slice(0, 10);
   return {
     source: 'api',
+    asOf: today,
+    rel: today,
+    url: SRC_URL,
     period: { y: latY, m: latM },
-    release: { date: new Date().toISOString().slice(0, 10), status: { en: 'Provisional (DPIIT / MoSPI API)', hi: 'अनंतिम (DPIIT / MoSPI API)' }, url: SRC_URL },
     data: {
       headline: [r2(curAll.inf), prvAll && prvAll.inf !== null ? r2(prvAll.inf) : r2(curAll.inf)],
       index: curAll.idx !== null ? r1(curAll.idx) : 155.0,
